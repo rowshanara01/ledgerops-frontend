@@ -1,136 +1,169 @@
 # LedgerOps Frontend — Inventory, Order Checkout & Customer Credit UI
 
-**LedgerOps Frontend** হলো **LedgerOps** ফুল-স্ট্যাক বিজনেস অপারেশন ও হিসাবরক্ষণ প্ল্যাটফর্মের ক্লায়েন্ট-সাইড ওয়েব অ্যাপ্লিকেশন। এটি আলাদাভাবে **Vercel**-এ ডিপ্লয় করার জন্য তৈরি এবং `VITE_API_BASE_URL`-এর মাধ্যমে আলাদা হোস্ট করা **LedgerOps Backend API** (Koyeb / Render)-এর সাথে নিরাপদভাবে যুক্ত হয়।
+**LedgerOps Frontend** is the client-side web application of the **LedgerOps** full-stack business operations and bookkeeping platform. It is built to be deployed separately on **Vercel**, and it connects securely to the separately hosted **LedgerOps Backend API** (Koyeb / Render) through `VITE_API_BASE_URL`.
+
+## 🔗 Live Demo
+
+| | Link |
+| :--- | :--- |
+| 🌐 **Live App (Frontend)** | [https://your-app.vercel.app](https://your-app.vercel.app) |
+| ⚙️ **Backend API** | [https://your-api.onrender.com](https://your-api.onrender.com) |
+| 💻 **Source Code** | [https://github.com/your-username/ledgerops-frontend](https://github.com/your-username/ledgerops-frontend) |
+
+> Replace the links above with your real URLs after deployment. If the backend runs on a free plan (Render / Koyeb), the first request may take 30-60 seconds while the server wakes up.
+
+**Quick start badges (optional):**
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?logo=vercel&logoColor=white)](https://your-app.vercel.app)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-06B6D4?logo=tailwindcss&logoColor=white)
 
 ---
 
-## ১. সমস্যা ও সমাধান (Problem Understanding)
+## 1. Problem Understanding
 
-### কোন সমস্যার সমাধান করছে এবং কাদের জন্য?
-ছোট ও মাঝারি খুচরা/পাইকারি ব্যবসা, হার্ডওয়্যার/ইলেকট্রিক্যাল শপ এবং B2B ডিস্ট্রিবিউটরদের জন্য প্রতিদিনের স্টক, ইনভয়েস এবং বাকির (Customer Due) হিসাব স্প্রেডশিট বা খাতায় রাখা ঝুঁকিপূর্ণ ও সময়সাপেক্ষ। **LedgerOps Frontend** ব্যবহারকারীদের জন্য একটি দ্রুত, রেসপনসিভ ও ত্রুটিমুক্ত ইন্টারফেস দেয়—যাতে তারা:
-1. **তাৎক্ষণিক স্টক ও অর্ডার চেকআউট** করতে পারেন (মাল্টি-আইটেম কার্ট, ডিসকাউন্ট, নগদ/আংশিক পেমেন্ট ও ইনভয়েস প্রিভিউসহ)।
-2. **ক্রেতার বাকি ও ক্রেডিট লিমিট** স্পষ্টভাবে ট্র্যাক করতে এবং বকেয়া আদায় করতে পারেন।
-3. **প্রতিটি অ্যাকাউন্টের জন্য আলাদা প্রাইভেট ওয়ার্কস্পেস** তৈরি করে নিরাপদভাবে নিজেদের ব্যবসার হিসাব ও টিম মেম্বারদের পারমিশন পরিচালনা করতে পারেন।
+### What problem does it solve, and for whom?
+
+For small and medium retail/wholesale businesses, hardware and electrical shops, and B2B distributors, keeping daily stock, invoices and customer dues (credit) in spreadsheets or paper ledgers is risky and time-consuming. **LedgerOps Frontend** gives users a fast, responsive and error-free interface so they can:
+
+1. **Check out stock and orders instantly** (multi-item cart, discounts, cash/partial payment and invoice preview).
+2. **Track customer dues and credit limits** clearly and collect outstanding payments.
+3. **Create a separate private workspace for every account**, so each business can safely manage its own books and team permissions.
 
 ---
 
-## ২. প্রজেক্ট তৈরি করতে কী কী প্যাকেজ ইনস্টল করা হয়েছে এবং কোনটি কোন কাজের জন্য?
+## 2. Packages Installed and What Each One Is For
 
-| প্যাকেজ | ভার্সন | কোন কাজের জন্য ইনস্টল/ব্যবহার করা হয়েছে |
+| Package | Version | Purpose |
 | :--- | :--- | :--- |
-| **`react` & `react-dom`** | `^19.0.1` | কম্পোনেন্ট-ভিত্তিক UI, হুকস (`useState`, `useEffect`, `useCallback`) ও ব্রাউজার DOM রেন্ডারিংয়ের জন্য। |
-| **`zod`** | `^4.6.7` | ব্যাকএন্ডের সাথে শেয়ার্ড স্কিমা (`src/shared/schemas.ts`) দিয়ে ফর্ম ডেটা, পজিটিভ প্রাইস, SKU ও API টাইপ যাচাইয়ের জন্য। |
-| **`lucide-react`** | `^0.546.0` | সাইডবার নেভিগেশন, অ্যাকশন বাটন, সার্চ বার ও মডাল ফর্মের জন্য লাইটওয়েট ও অ্যাক্সেসিবল SVG আইকনের জন্য। |
-| **`tailwindcss` & `@tailwindcss/vite`** | `^4.3.3` | ইউটিলিটি-ফার্স্ট রেসপনসিভ গ্রিড, টেবিল লেআউট ও কাস্টম ডিজাইন সিস্টেম (`src/index.css`) কম্পাইল করার জন্য। |
-| **`vite` & `@vitejs/plugin-react`** | `^8.4.2` / `^6.1.1` | দ্রুত ডেভেলপমেন্ট সার্ভার, `/api` প্রক্সি এবং প্রোডাকশন স্ট্যাটিক বান্ডেল (`dist/`) তৈরি করার জন্য। |
-| **`typescript`** | `^7.0.2` | স্ট্রিক্ট টাইপ-সেফটি ও `npm run lint` (`tsc --noEmit`) দিয়ে কম্পাইল-টাইমে বাগ ধরার জন্য। |
-| **`@types/react` & `@types/react-dom`** | Latest | React 19 ও DOM ইভেন্টগুলোর পূর্ণাঙ্গ TypeScript টাইপ ডেফিনিশনের জন্য। |
+| **`react` & `react-dom`** | `^19.0.1` | Component-based UI, hooks (`useState`, `useEffect`, `useCallback`) and browser DOM rendering. |
+| **`zod`** | `^4.6.7` | Validates form data, positive prices, SKUs and API types using the schema shared with the backend (`src/shared/schemas.ts`). |
+| **`lucide-react`** | `^0.546.0` | Lightweight, accessible SVG icons for sidebar navigation, action buttons, search bars and modal forms. |
+| **`tailwindcss` & `@tailwindcss/vite`** | `^4.3.3` | Compiles the utility-first responsive grid, table layouts and the custom design system (`src/index.css`). |
+| **`vite` & `@vitejs/plugin-react`** | `^8.4.2` / `^6.1.1` | Fast dev server, `/api` proxy, and the production static bundle (`dist/`). |
+| **`typescript`** | `^7.0.2` | Strict type safety and compile-time bug detection with `npm run lint` (`tsc --noEmit`). |
+| **`@types/react` & `@types/react-dom`** | Latest | Full TypeScript type definitions for React 19 and DOM events. |
 
 ---
 
-## ৩. কোন ল্যাঙ্গুয়েজ, ফ্রেমওয়ার্ক ও টেকনোলজি ব্যবহার করা হয়েছে এবং কেন? (সুবিধা ও অসুবিধা)
+## 3. Languages, Frameworks and Technologies Used, and Why (Pros and Cons)
 
-### ৩.১ প্রোগ্রামিং ল্যাঙ্গুয়েজ: **TypeScript**
-* **কেন ব্যবহার করা হয়েছে:** ব্যাকএন্ডের `src/shared/schemas.ts` মডেলের সাথে হুবহু টাইপ ম্যাচ থাকায় ফ্রন্টএন্ড ও ব্যাকএন্ডের ডেটা স্ট্রাকচারে কখনো অসামঞ্জস্যতা তৈরি হয় না।
-* **সুবিধা (Pros):** কম্পাইল সময়েই `undefined`/টাইপ ভুল ধরা পড়ে, বড় কোডবেস রিফ্যাক্টর করা নিরাপদ এবং অটোকমপ্লিট সুবিধা পাওয়া যায়।
-* **অসুবিধা (Cons):** রানটাইমে কাজ করে না (তাই ফর্ম ভ্যালিডেশনের জন্য `Zod` ব্যবহার করা হয়েছে) এবং স্ট্রিক্ট টাইপ লিখতে কিছুটা বাড়তি কোড প্রয়োজন হয়।
+### 3.1 Programming Language: **TypeScript**
 
-### ৩.২ ফ্রন্টএন্ড ফ্রেমওয়ার্ক ও বিল্ডার: **React 19 + Vite 8**
-* **কেন ব্যবহার করা হয়েছে:** এটি একটি ইন্টারঅ্যাক্টিভ ড্যাশবোর্ড SPA, যেখানে সার্চ, স্টক ফিল্টার, মাল্টি-আইটেম কার্ট ক্যালকুলেশন ও মডাল ডায়ালগ তাৎক্ষণিকভাবে আপডেট হওয়া দরকার।
-* **সুবিধা (Pros):** মডুলার কম্পোনেন্ট (`HomePage`, `AuthGate`, `OverviewView`, `InventoryView`, `OrdersView`, `CustomersView`, `AuditView`, `SecurityView`) মেইনটেইন করা সহজ এবং Vite বিল্ড কয়েক সেকেন্ডে সম্পন্ন হয়।
-* **অসুবিধা (Cons):** ক্লায়েন্ট-সাইড SPA হওয়ায় Next.js-এর মতো সার্ভার-সাইড রেন্ডারিং (SSR) নেই (যদিও লগইন-সুরক্ষিত বিজনেস ড্যাশবোর্ডে SSR প্রয়োজন হয় না)।
+- **Why it is used:** The types match the backend's `src/shared/schemas.ts` models exactly, so the frontend and backend data structures never drift apart.
+- **Pros:** `undefined` and type errors are caught at compile time, large codebases are safer to refactor, and autocomplete is excellent.
+- **Cons:** It does not enforce types at runtime (so `Zod` is used for form validation), and strict typing takes some extra code.
 
-### ৩.৩ স্টাইলিং: **Tailwind CSS v4**
-* **কেন ব্যবহার করা হয়েছে:** আলাদা বড় CSS ফাইল না লিখেই কনসিস্টেন্ট কালার হায়ারার্কি, স্টিকি হেডার, রেসপনসিভ সাইডবার এবং ডেটা টেবিল ডিজাইন করার জন্য।
-* **সুবিধা (Pros):** দ্রুত UI তৈরি করা যায় এবং প্রোডাকশন বিল্ডে অব্যবহৃত CSS বাদ পড়ে ফাইলের সাইজ ছোট থাকে।
-* **অসুবিধা (Cons):** বড় কম্পোনেন্টে ইউটিলিটি ক্লাস বেশি হলে পড়তে অভ্যস্ত হতে হয়।
+### 3.2 Frontend Framework and Builder: **React 19 + Vite 8**
+
+- **Why it is used:** This is an interactive dashboard SPA where search, stock filters, multi-item cart calculations and modal dialogs must update instantly.
+- **Pros:** Modular components (`HomePage`, `AuthGate`, `OverviewView`, `InventoryView`, `OrdersView`, `CustomersView`, `AuditView`, `SecurityView`) are easy to maintain, and Vite builds finish in a few seconds.
+- **Cons:** As a client-side SPA it has no server-side rendering (SSR) like Next.js, although a login-protected business dashboard does not need SSR.
+
+### 3.3 Styling: **Tailwind CSS v4**
+
+- **Why it is used:** To build a consistent color hierarchy, sticky headers, a responsive sidebar and data-table design without writing a large separate CSS file.
+- **Pros:** Fast UI development, and unused CSS is removed in the production build, keeping the file size small.
+- **Cons:** Components with many utility classes can take some getting used to when reading.
 
 ---
 
-## ৪. সিস্টেম আর্কিটেকচার ও ফোল্ডার স্ট্রাকচার
+## 4. System Architecture and Folder Structure
 
 ```text
 frontend/
 ├── index.html
 ├── package.json
-├── vercel.json              # Vercel SPA rewrite কনফিগারেশন
-├── vite.config.ts           # Vite বিল্ড + /api ডেভ প্রক্সি + ইমেজ অ্যাসেট কপি
+├── vercel.json              # Vercel SPA rewrite configuration
+├── vite.config.ts           # Vite build + /api dev proxy + image asset copy
 ├── tsconfig.json
 ├── .env.example
 └── src/
-    ├── App.tsx              # Home -> AuthGate -> Dashboard রাউটিং, ইন-মেমোরি টোকেন ও সেশন রিফ্রেশ
+    ├── App.tsx              # Home -> AuthGate -> Dashboard routing, in-memory token and session refresh
     ├── main.tsx
     ├── index.css
-    ├── assets/images/       # Hero carousel ইমেজ অ্যাসেট
+    ├── assets/images/       # Hero carousel image assets
     ├── components/
-    │   ├── HomePage.tsx     # ল্যান্ডিং পেজ, ক্যারোসেল, FIFO সিমুলেটর, API ইন্সপেক্টর, RBAC ও FAQ
+    │   ├── HomePage.tsx     # Landing page, carousel, FIFO simulator, API inspector, RBAC and FAQ
     │   ├── AuthGate.tsx     # Sign In / Private Workspace Register / First-Run Admin Setup
-    │   ├── OverviewView.tsx # KPI কার্ড, ১৪ দিনের রেভিনিউ চার্ট ও লো-স্টক অ্যালার্ট
-    │   ├── InventoryView.tsx# SKU CRUD, সার্চ/ফিল্টার ও কারণসহ স্টক অ্যাডজাস্টমেন্ট
-    │   ├── OrdersView.tsx   # মাল্টি-আইটেম চেকআউট কার্ট, ইনভয়েস ডিটেইল ও CSV এক্সপোর্ট
-    │   ├── CustomersView.tsx# ক্রেতার বকেয়া, ক্রেডিট লিমিট ও FIFO পেমেন্ট কালেকশন
-    │   ├── AuditView.tsx    # অপরিবর্তনীয় অ্যাক্টিভিটি লগ
-    │   └── SecurityView.tsx # পাসওয়ার্ড পরিবর্তন ও অ্যাডমিন টিম/রোল/পাসওয়ার্ড রিসেট
+    │   ├── OverviewView.tsx # KPI cards, 14-day revenue chart and low-stock alerts
+    │   ├── InventoryView.tsx# SKU CRUD, search/filter and stock adjustment with reasons
+    │   ├── OrdersView.tsx   # Multi-item checkout cart, invoice details and CSV export
+    │   ├── CustomersView.tsx# Customer dues, credit limits and FIFO payment collection
+    │   ├── AuditView.tsx    # Immutable activity log
+    │   └── SecurityView.tsx # Password change and admin team/role/password reset
     ├── lib/
-    │   └── api.ts           # VITE_API_BASE_URL + credentials + X-Requested-With CSRF হেডার ক্লায়েন্ট
+    │   └── api.ts           # VITE_API_BASE_URL + credentials + X-Requested-With CSRF header client
     └── shared/
-        └── schemas.ts       # শেয়ার্ড Zod স্কিমা ও TypeScript ইন্টারফেস
+        └── schemas.ts       # Shared Zod schemas and TypeScript interfaces
 ```
 
 ---
 
-## ৫. ফ্রন্টএন্ডের ফ্লো যেভাবে কাজ করে (End-to-End Flow)
+## 5. How the Frontend Works (End-to-End Flow)
 
-1. **Public Landing & Session Restore:** অ্যাপ খুললে প্রথমে `HomePage` দেখায় এবং পাশাপাশি ব্যাকগ্রাউন্ডে `POST /api/auth/refresh` (CSRF হেডার ও `HttpOnly` কুকিসহ) চেক করে—যাতে আগের সেশন বৈধ থাকলে পেজ রিলোড করলেও ইউজার সরাসরি ড্যাশবোর্ডে থাকতে পারেন।
+1. **Public Landing and Session Restore:** When the app opens, it first shows `HomePage`. In the background it calls `POST /api/auth/refresh` (with the CSRF header and an `HttpOnly` cookie). If the previous session is still valid, the user stays on the dashboard even after a page reload.
 2. **Private Workspace Authentication (`AuthGate`):**
-   * প্রথমবার কোনো ইউজার না থাকলে **First-Run Admin Registration** ফর্ম দেখায় (`POST /api/auth/bootstrap`)।
-   * এরপর যেকোনো নতুন ইউজার **Register** করলে তার জন্য ব্যাকএন্ডে সম্পূর্ণ আলাদা একটি প্রাইভেট ওয়ার্কস্পেস তৈরি হয়—যাতে একজনের ডেটা অন্য কেউ দেখতে না পারে।
-   * সাইন-ইন করলে পাওয়া অ্যাক্সেস টোকেন `localStorage`-এ না রেখে কেবল React স্টেট মেমোরিতে রাখা হয়।
-3. **Workspace Operations:** লগইন অবস্থায় ইউজার Overview, Inventory, Orders, Customers, Activity Log এবং Team & Security ট্যাবগুলোর মাধ্যমে কেবল নিজের ওয়ার্কস্পেসের ডেটাই পরিচালনা করেন।
+   - If no user exists yet, the **First-Run Admin Registration** form appears (`POST /api/auth/bootstrap`).
+   - After that, every new user who registers gets a completely separate private workspace on the backend, so one person's data can never be seen by another.
+   - The access token received at sign-in is kept only in React state (memory), not in `localStorage`.
+3. **Workspace Operations:** Once logged in, users manage only their own workspace data through the Overview, Inventory, Orders, Customers, Activity Log and Team & Security tabs.
 
 ---
 
-## ৬. কী কী মূল ফিচার যুক্ত করা হয়েছে এবং কেন?
+## 6. Key Features and Why They Were Added
 
-| ফিচার | কেন তৈরি করা হয়েছে (Problem & Rationale) |
+| Feature | Why it was built (Problem and Rationale) |
 | :--- | :--- |
-| **Landing Page & Interactive Tools** | প্রথম ভিজিটেই ফিচার, FIFO সিমুলেটর, API কন্ট্রাক্ট, RBAC ম্যাট্রিক্স ও FAQ পরিষ্কারভাবে দেখানোর জন্য। |
-| **Isolated Workspace Registration** | পাবলিক সাইটে একাধিক ব্যক্তি রেজিস্টার করলেও প্রত্যেকের ডেটা যেন আলাদা ও নিরাপদ থাকে। |
-| **Refresh-Safe Memory Auth** | XSS ঝুঁকি কমাতে টোকেন `localStorage`-এ না রেখে মেমোরিতে রাখা এবং `HttpOnly` কুকিতে রিফ্রেশে সেশন ধরে রাখা। |
-| **Atomic Multi-Item Checkout** | একাধিক পণ্য কার্টে যোগ করে ডিসকাউন্ট ও আংশিক পেমেন্টসহ ইনভয়েস তৈরি (সার্ভার-সাইড ভ্যালিডেশনসহ)। |
-| **Inventory & Customer Credit Ledger** | স্টক কারণসহ অ্যাডজাস্ট, ক্রেডিট লিমিট নজরদারি, FIFO পেমেন্ট কালেকশন ও ফর্মুলা-সেফ CSV এক্সপোর্ট। |
-| **Team & Security Management** | নিজস্ব পাসওয়ার্ড পরিবর্তন এবং অ্যাডমিন কর্তৃক নিজ ওয়ার্কস্পেসে স্টাফ/অ্যাডমিন যোগ, রোল আপডেট ও পাসওয়ার্ড রিসেট। |
+| **Landing Page and Interactive Tools** | To clearly show features, the FIFO simulator, the API contract, the RBAC matrix and the FAQ on the very first visit. |
+| **Isolated Workspace Registration** | So that even when many people register on the public site, each person's data stays separate and secure. |
+| **Refresh-Safe Memory Auth** | To reduce XSS risk by keeping the token in memory instead of `localStorage`, while an `HttpOnly` cookie restores the session on refresh. |
+| **Atomic Multi-Item Checkout** | Add several products to the cart and create an invoice with discount and partial payment (with server-side validation). |
+| **Inventory and Customer Credit Ledger** | Stock adjustment with reasons, credit limit monitoring, FIFO payment collection and formula-safe CSV export. |
+| **Team and Security Management** | Users can change their own password, and admins can add staff/admins, update roles and reset passwords inside their own workspace. |
 
 ---
 
-## ৭. ইনস্টলেশন, সেটআপ ও Vercel-এ ডিপ্লয়মেন্ট গাইড
+## 7. Installation, Setup and Vercel Deployment Guide
 
-### লোকাল রান
+### Run Locally
+
 ```bash
 npm install
 cp .env.example .env
-# ব্যাকএন্ড http://localhost:8000-এ চালু থাকলে Vite স্বয়ংক্রিয়ভাবে /api প্রক্সি করবে
+# If the backend is running at http://localhost:8000, Vite proxies /api automatically
 npm run lint
 npm run build
 npm run dev
 ```
 
-### Vercel-এ ফ্রি ডিপ্লয়মেন্ট
-1. এই `frontend` ফোল্ডারটি একটি আলাদা GitHub রিপোজিটরিতে পুশ করুন।
-2. [Vercel](https://vercel.com)-এ **Add New Project** দিয়ে রিপোজিটরি সিলেক্ট করুন (`vercel.json` স্বয়ংক্রিয়ভাবে `Vite` + `dist/` শনাক্ত করবে)।
-3. Project Settings → **Environment Variables**-এ যোগ করুন:
-   * `VITE_API_BASE_URL` = আপনার আলাদা হোস্ট করা ব্যাকএন্ড URL (যেমন `https://ledgerops-api.onrender.com` বা `https://your-app.koyeb.app`)
-4. Deploy শেষে আপনার Vercel ডোমেইনটি ব্যাকএন্ডের `CORS_ORIGIN` এনভায়রনমেন্ট ভ্যারিয়েবলে বসিয়ে দিন।
+### Free Deployment on Vercel
+
+1. Push this `frontend` folder to a separate GitHub repository.
+2. On [Vercel](https://vercel.com), choose **Add New Project** and select the repository (`vercel.json` automatically detects `Vite` and `dist/`).
+3. Go to Project Settings → **Environment Variables** and add:
+   - `VITE_API_BASE_URL` = your separately hosted backend URL (for example `https://ledgerops-api.onrender.com` or `https://your-app.koyeb.app`)
+4. After deployment, put your Vercel domain into the backend's `CORS_ORIGIN` environment variable.
+5. Copy your live Vercel URL and paste it into the **Live Demo** section at the top of this README.
 
 ---
 
-## ৮. বর্তমান সীমাবদ্ধতা ও ভবিষ্যৎ পরিকল্পনা (Limitations & Roadmap)
+## 8. Current Limitations and Roadmap
 
-### সীমাবদ্ধতা
-1. এই রিপোজিটরি কেবল ক্লায়েন্ট UI—ডেটা সংরক্ষণ ও অথেনটিকেশনের জন্য `LedgerOps Backend API` চালু থাকা আবশ্যক।
-2. ক্রস-ডোমেইন (`Vercel` → `Render`/`Koyeb`) রিফ্রেশ কুকি সঠিকভাবে কাজ করতে ব্যাকএন্ডের `CORS_ORIGIN`-এ Vercel ডোমেইনটি সঠিকভাবে সেট থাকতে হবে।
+### Limitations
 
-### ভবিষ্যৎ রোডম্যাপ
-* PDF ইনভয়েস জেনারেটর ও প্রিন্ট-ফ্রেন্ডলি রসিদ
-* মাল্টি-কারেন্সি ও কাস্টম ট্যাক্স/ভ্যাট সেটিংস
-* অফলাইন-ফার্স্ট PWA সাপোর্ট
+1. This repository is only the client UI. The `LedgerOps Backend API` must be running for data storage and authentication.
+2. For the cross-domain (`Vercel` → `Render`/`Koyeb`) refresh cookie to work correctly, the Vercel domain must be set correctly in the backend's `CORS_ORIGIN`.
+
+### Future Roadmap
+
+- PDF invoice generator and print-friendly receipts
+- Multi-currency support and custom tax/VAT settings
+- Offline-first PWA support
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
