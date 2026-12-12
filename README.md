@@ -37,7 +37,7 @@ For small and medium retail/wholesale businesses, hardware and electrical shops,
 
 | Package | Version | Purpose |
 | :--- | :--- | :--- |
-| **`react` & `react-dom`** | `^19.0.1` | Component-based UI, hooks (`useState`, `useEffect`, `useCallback`) and browser DOM rendering. |
+| **** `react` & `react-dom`** | `^19.0.1` | Component-based UI, hooks (`useState`, `useEffect`, `useCallback`) and browser DOM rendering. |
 | **`zod`** | `^4.6.7` | Validates form data, positive prices, SKUs and API types using the schema shared with the backend (`src/shared/schemas.ts`). |
 | **`lucide-react`** | `^0.546.0` | Lightweight, accessible SVG icons for sidebar navigation, action buttons, search bars and modal forms. |
 | **`tailwindcss` & `@tailwindcss/vite`** | `^4.3.3` | Compiles the utility-first responsive grid, table layouts and the custom design system (`src/index.css`). |
