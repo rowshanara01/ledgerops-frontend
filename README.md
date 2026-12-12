@@ -28,7 +28,7 @@
 For small and medium retail/wholesale businesses, hardware and electrical shops, and B2B distributors, keeping daily stock, invoices and customer dues (credit) in spreadsheets or paper ledgers is risky and time-consuming. **LedgerOps Frontend** gives users a fast, responsive and error-free interface so they can:
 
 1. **** Check out stock and orders instantly** (multi-item cart, discounts, cash/partial payment and invoice preview).
-2. **Track customer dues and credit limits** clearly and collect outstanding payments.
+2. **** Track customer dues and credit limits** clearly and collect outstanding payments.
 3. **Create a separate private workspace for every account**, so each business can safely manage its own books and team permissions.
 
 ---
