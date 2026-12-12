@@ -49,7 +49,7 @@ For small and medium retail/wholesale businesses, hardware and electrical shops,
 
 #### 3. Languages, Frameworks and Technologies Used, and Why (Pros and Cons)
 
-### 3.1 Programming Language: **TypeScript**
+#### 3.1 Programming Language: **TypeScript**
 
 - **Why it is used:** The types match the backend's `src/shared/schemas.ts` models exactly, so the frontend and backend data structures never drift apart.
 - **Pros:** `undefined` and type errors are caught at compile time, large codebases are safer to refactor, and autocomplete is excellent.
