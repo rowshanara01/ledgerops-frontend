@@ -41,7 +41,7 @@ For small and medium retail/wholesale businesses, hardware and electrical shops,
 | ****`zod`** | `^4.6.7` | Validates form data, positive prices, SKUs and API types using the schema shared with the backend (`src/shared/schemas.ts`). |
 | ****`lucide-react`** | `^0.546.0` | Lightweight, accessible SVG icons for sidebar navigation, action buttons, search bars and modal forms. |
 | ****`tailwindcss` & `@tailwindcss/vite`** | `^4.3.3` | Compiles the utility-first responsive grid, table layouts and the custom design system (`src/index.css`). |
-| **`vite` & `@vitejs/plugin-react`** | `^8.4.2` / `^6.1.1` | Fast dev server, `/api` proxy, and the production static bundle (`dist/`). |
+| ****`vite` & `@vitejs/plugin-react`** | `^8.4.2` / `^6.1.1` | Fast dev server, `/api` proxy, and the production static bundle (`dist/`). |
 | **`typescript`** | `^7.0.2` | Strict type safety and compile-time bug detection with `npm run lint` (`tsc --noEmit`). |
 | **`@types/react` & `@types/react-dom`** | Latest | Full TypeScript type definitions for React 19 and DOM events. |
 
