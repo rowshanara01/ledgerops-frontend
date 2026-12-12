@@ -12,7 +12,7 @@
 
 > Replace the links above with your real URLs after deployment. If the backend runs on a free plan (Render / Koyeb), the first request may take 30-60 seconds while the server wakes up.
 
-**Quick start badges (optional):**
+**** Quick start badges (optional):**
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?logo=vercel&logoColor=white)](https://your-app.vercel.app)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
