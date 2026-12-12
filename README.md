@@ -6,7 +6,7 @@
 
 | | Link |
 | :--- | :--- |
-| 🌐 **Live App (Frontend)** | [https://your-app.vercel.app](https://your-app.vercel.app) |
+|  **Live App (Frontend)** | [https://your-app.vercel.app](https://your-app.vercel.app) |
 | ⚙️ **Backend API** | [https://your-api.onrender.com](https://your-api.onrender.com) |
 | 💻 **Source Code** | [https://github.com/your-username/ledgerops-frontend](https://github.com/your-username/ledgerops-frontend) |
 
