@@ -55,7 +55,7 @@ For small and medium retail/wholesale businesses, hardware and electrical shops,
 - **Pros:** `undefined` and type errors are caught at compile time, large codebases are safer to refactor, and autocomplete is excellent.
 - **Cons:** It does not enforce types at runtime (so `Zod` is used for form validation), and strict typing takes some extra code.
 
-### 3.2 Frontend Framework and Builder: **React 19 + Vite 8**
+#### 3.2 Frontend Framework and Builder: **React 19 + Vite 8**
 
 - **Why it is used:** This is an interactive dashboard SPA where search, stock filters, multi-item cart calculations and modal dialogs must update instantly.
 - **Pros:** Modular components (`HomePage`, `AuthGate`, `OverviewView`, `InventoryView`, `OrdersView`, `CustomersView`, `AuditView`, `SecurityView`) are easy to maintain, and Vite builds finish in a few seconds.
