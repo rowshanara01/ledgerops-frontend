@@ -124,7 +124,7 @@ frontend/
 
 ---
 
-#### 7. Installation, Setup and Vercel Deployment Guide
+#### 7. Installation, Setup and Vercel Deployment Guide ####
 
 ### Run Locally
 
