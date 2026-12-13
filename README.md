@@ -100,7 +100,7 @@ frontend/
 
 ---
 
-#### 5. How the Frontend Works (End-to-End Flow)
+#### 5. How the Frontend Works (End-to-End Flow) ####
 
 1. **Public Landing and Session Restore:** When the app opens, it first shows `HomePage`. In the background it calls `POST /api/auth/refresh` (with the CSRF header and an `HttpOnly` cookie). If the previous session is still valid, the user stays on the dashboard even after a page reload.
 2. **Private Workspace Authentication (`AuthGate`):**
