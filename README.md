@@ -61,7 +61,7 @@ For small and medium retail/wholesale businesses, hardware and electrical shops,
 - **Pros:** Modular components (`HomePage`, `AuthGate`, `OverviewView`, `InventoryView`, `OrdersView`, `CustomersView`, `AuditView`, `SecurityView`) are easy to maintain, and Vite builds finish in a few seconds.
 - **Cons:** As a client-side SPA it has no server-side rendering (SSR) like Next.js, although a login-protected business dashboard does not need SSR.
 
-### 3.3 Styling: **Tailwind CSS v4 ####
+#### 3.3 Styling: **Tailwind CSS v4 ####
 - **Why it is used:** To build a consistent color hierarchy, sticky headers, a responsive sidebar and data-table design without writing a large separate CSS file.
 - **Pros:** Fast UI development, and unused CSS is removed in the production build, keeping the file size small.
 - **Cons:** Components with many utility classes can take some getting used to when reading.
