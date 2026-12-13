@@ -53,7 +53,7 @@ For small and medium retail/wholesale businesses, hardware and electrical shops,
 
 - **** Why it is used:** The types match the backend's `src/shared/schemas.ts` models exactly, so the frontend and backend data structures never drift apart.
 - **** Pros:** `undefined` and type errors are caught at compile time, large codebases are safer to refactor, and autocomplete is excellent.
-- **Cons:** It does not enforce types at runtime (so `Zod` is used for form validation), and strict typing takes some extra code.
+- **** Cons:** It does not enforce types at runtime (so `Zod` is used for form validation), and strict typing takes some extra code.
 
 #### 3.2 Frontend Framework and Builder: **React 19 + Vite 8 ####
 
