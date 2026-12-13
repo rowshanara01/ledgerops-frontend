@@ -82,7 +82,7 @@ frontend/
     ├── App.tsx              # Home -> AuthGate -> Dashboard routing, in-memory token and session refresh
     ├── main.tsx
     ├── index.css
-    ├── assets/images/       # Hero carousel image assets
+    ├── assets/images/       #### Hero carousel image assets
     ├── components/
     │   ├── HomePage.tsx     # Landing page, carousel, FIFO simulator, API inspector, RBAC and FAQ
     │   ├── AuthGate.tsx     # Sign In / Private Workspace Register / First-Run Admin Setup
