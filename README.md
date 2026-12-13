@@ -33,7 +33,7 @@ For small and medium retail/wholesale businesses, hardware and electrical shops,
 
 ---
 
-#### 2. Packages Installed and What Each One Is For
+#### 2. Packages Installed and What Each One Is For ####
 
 | Package | Version | Purpose |
 | :--- | :--- | :--- |
