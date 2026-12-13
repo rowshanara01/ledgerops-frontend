@@ -47,7 +47,7 @@ For small and medium retail/wholesale businesses, hardware and electrical shops,
 
 ---
 
-#### 3. Languages, Frameworks and Technologies Used, and Why (Pros and Cons)
+#### 3. Languages, Frameworks and Technologies Used, and Why (Pros and Cons)  ####
 
 #### 3.1 Programming Language: **TypeScript**
 
