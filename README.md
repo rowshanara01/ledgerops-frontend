@@ -111,7 +111,7 @@ frontend/
 
 ---
 
-#### 6. Key Features and Why They Were Added
+#### 6. Key Features and Why They Were Added ####
 
 | Feature | Why it was built (Problem and Rationale) |
 | :--- | :--- |
