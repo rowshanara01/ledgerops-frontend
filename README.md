@@ -1,6 +1,6 @@
 #### LedgerOps Frontend — Inventory, Order Checkout & Customer Credit UI ####
 
-**** LedgerOps Frontend **** is the client-side web application of the **LedgerOps** full-stack business operations and bookkeeping platform. It is built to be deployed separately on **** Vercel ****, and it connects securely to the separately hosted **LedgerOps Backend API** (Koyeb / Render) through `VITE_API_BASE_URL`.
+**** LedgerOps Frontend **** is the client-side web application of the **LedgerOps** full-stack business operations and bookkeeping platform. It is built to be deployed separately on **** Vercel ****, and it connects securely to the separately hosted **LedgerOps Backend API** (Koyeb / Render) through `VITE_API_BASE_URL`. ****
 
 ####  Live Demo ####
 
