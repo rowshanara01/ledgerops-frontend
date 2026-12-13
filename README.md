@@ -68,7 +68,7 @@ For small and medium retail/wholesale businesses, hardware and electrical shops,
 
 ---
 
-#### 4. System Architecture and Folder Structure
+#### 4. System Architecture and Folder Structure ####
 
 ```text
 frontend/
