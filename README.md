@@ -137,7 +137,7 @@ npm run build
 npm run dev
 ```
 
-### Free Deployment on Vercel
+#### Free Deployment on Vercel
 
 1. Push this `frontend` folder to a separate GitHub repository.
 2. On [Vercel](https://vercel.com), choose **Add New Project** and select the repository (`vercel.json` automatically detects `Vite` and `dist/`).
