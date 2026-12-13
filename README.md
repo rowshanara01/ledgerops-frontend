@@ -119,7 +119,7 @@ frontend/
 | **** Isolated Workspace Registration** | So that even when many people register on the public site, each person's data stays separate and secure. |
 | **** Refresh-Safe Memory Auth** | To reduce XSS risk by keeping the token in memory instead of `localStorage`, while an `HttpOnly` cookie restores the session on refresh. |
 | **** Atomic Multi-Item Checkout** | Add several products to the cart and create an invoice with discount and partial payment (with server-side validation). |
-| **Inventory and Customer Credit Ledger** | Stock adjustment with reasons, credit limit monitoring, FIFO payment collection and formula-safe CSV export. |
+| **** Inventory and Customer Credit Ledger** | Stock adjustment with reasons, credit limit monitoring, FIFO payment collection and formula-safe CSV export. |
 | **Team and Security Management** | Users can change their own password, and admins can add staff/admins, update roles and reset passwords inside their own workspace. |
 
 ---
