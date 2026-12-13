@@ -126,7 +126,7 @@ frontend/
 
 #### 7. Installation, Setup and Vercel Deployment Guide ####
 
-### Run Locally
+#### Run Locally
 
 ```bash
 npm install
