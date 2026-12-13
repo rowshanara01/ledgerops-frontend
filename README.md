@@ -150,7 +150,7 @@ npm run dev
 
 #### 8. Current Limitations and Roadmap ####
 
-### Limitations
+#### Limitations
 
 1. This repository is only the client UI. The `LedgerOps Backend API` must be running for data storage and authentication.
 2. For the cross-domain (`Vercel` → `Render`/`Koyeb`) refresh cookie to work correctly, the Vercel domain must be set correctly in the backend's `CORS_ORIGIN`.
