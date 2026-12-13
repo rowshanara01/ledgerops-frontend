@@ -155,7 +155,7 @@ npm run dev
 1. This repository is only the client UI. The `LedgerOps Backend API` must be running for data storage and authentication.
 2. For the cross-domain (`Vercel` → `Render`/`Koyeb`) refresh cookie to work correctly, the Vercel domain must be set correctly in the backend's `CORS_ORIGIN`.
 
-### Future Roadmap
+### Future Roadmap ###
 
 - PDF invoice generator and print-friendly receipts
 - Multi-currency support and custom tax/VAT settings
