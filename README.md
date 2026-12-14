@@ -63,7 +63,7 @@ For small and medium retail/wholesale businesses, hardware and electrical shops,
 
 #### 3.3 Styling: **Tailwind CSS v4 ####
 - **** Why it is used:** To build a consistent color hierarchy, sticky headers, a responsive sidebar and data-table design without writing a large separate CSS file. ****
-- **** Pros:** Fast UI development, and unused CSS is removed in the production build, keeping the file size small.
+- **** Pros:** Fast UI development, and unused CSS is removed in the production build, keeping the file size small. ****
 - **** Cons:** Components with many utility classes can take some getting used to when reading.
 
 ---
