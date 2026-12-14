@@ -7,7 +7,7 @@
 | | Link |
 | :--- | :--- |
 |  **** Live App (Frontend)** | [https://your-app.vercel.app](https://your-app.vercel.app) | ****
-|  **** Backend API** | [https://your-api.onrender.com](https://your-api.onrender.com) |
+|  **** Backend API** | [https://your-api.onrender.com](https://your-api.onrender.com) | ****
 |  **** Source Code** | [https://github.com/your-username/ledgerops-frontend](https://github.com/your-username/ledgerops-frontend) |
 
 > Replace the links above with your real URLs after deployment. If the backend runs on a free plan (Render / Koyeb), the first request may take 30-60 seconds while the server wakes up.
