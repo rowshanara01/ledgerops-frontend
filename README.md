@@ -74,7 +74,7 @@ For small and medium retail/wholesale businesses, hardware and electrical shops,
 frontend/
 ├── index.html
 ├── package.json
-├── vercel.json              # Vercel SPA rewrite configuration
+├── vercel.json              #### Vercel SPA rewrite configuration
 ├── vite.config.ts           # Vite build + /api dev proxy + image asset copy
 ├── tsconfig.json
 ├── .env.example
