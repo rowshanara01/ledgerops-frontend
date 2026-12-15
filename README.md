@@ -91,7 +91,7 @@ frontend/
     │   ├── OrdersView.tsx   #### Multi-item checkout cart, invoice details and CSV export
     │   ├── CustomersView.tsx #### Customer dues, credit limits and FIFO payment collection
     │   ├── AuditView.tsx    #### Immutable activity log
-    │   └── SecurityView.tsx # Password change and admin team/role/password reset
+    │   └── SecurityView.tsx #### Password change and admin team/role/password reset
     ├── lib/
     │   └── api.ts           # VITE_API_BASE_URL + credentials + X-Requested-With CSRF header client
     └── shared/
