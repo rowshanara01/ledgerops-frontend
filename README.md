@@ -85,7 +85,7 @@ frontend/
     ├── assets/images/       #### Hero carousel image assets
     ├── components/
     │   ├── HomePage.tsx     #### Landing page, carousel, FIFO simulator, API inspector, RBAC and FAQ
-    │   ├── AuthGate.tsx     # Sign In / Private Workspace Register / First-Run Admin Setup
+    │   ├── AuthGate.tsx     #### Sign In / Private Workspace Register / First-Run Admin Setup
     │   ├── OverviewView.tsx # KPI cards, 14-day revenue chart and low-stock alerts
     │   ├── InventoryView.tsx# SKU CRUD, search/filter and stock adjustment with reasons
     │   ├── OrdersView.tsx   # Multi-item checkout cart, invoice details and CSV export
