@@ -58,7 +58,7 @@ For small and medium retail/wholesale businesses, hardware and electrical shops,
 #### 3.2 Frontend Framework and Builder: **** React 19 + Vite  ####
 
 - **** Why it is used:**** This is an interactive dashboard SPA where search, stock filters, multi-item cart calculations and modal dialogs must update instantly. ****
-- **** Pros:** Modular components (`HomePage`, `AuthGate`, `OverviewView`, `InventoryView`, `OrdersView`, `CustomersView`, `AuditView`, `SecurityView`) are easy to maintain, and Vite builds finish in a few seconds.
+- **** Pros:**** Modular components (`HomePage`, `AuthGate`, `OverviewView`, `InventoryView`, `OrdersView`, `CustomersView`, `AuditView`, `SecurityView`) are easy to maintain, and Vite builds finish in a few seconds.
 - **** Cons:** As a client-side SPA it has no server-side rendering (SSR) like Next.js, although a login-protected business dashboard does not need SSR.
 
 #### 3.3 Styling: **Tailwind CSS v4 ####
