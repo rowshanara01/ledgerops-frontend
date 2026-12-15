@@ -107,7 +107,7 @@ frontend/
    - If no user exists yet, the ****First-Run Admin Registration** form appears (`POST /api/auth/bootstrap`).
    - After that, every new user who registers gets a completely separate private workspace on the backend, so one person's data can never be seen by another.
    - The access token received at sign-in is kept only in React state (memory), not in `localStorage`.
-3. **Workspace Operations:** Once logged in, users manage only their own workspace data through the Overview, Inventory, Orders, Customers, Activity Log and Team & Security tabs.
+3. ****Workspace Operations:** Once logged in, users manage only their own workspace data through the Overview, Inventory, Orders, Customers, Activity Log and Team & Security tabs.
 
 ---
 
